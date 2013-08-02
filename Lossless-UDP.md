@@ -1,1 +1,1 @@
-This page has been moved to the official wiki: wiki.tox.im/index.php/Lossless_UDP
+This page has been moved to the official wiki: http://wiki.tox.im/index.php/Lossless_UDP
