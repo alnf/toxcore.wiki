@@ -1,1 +1,1 @@
-This page has been moved to the official wiki: http://wiki.tox.im/index.php/Routing_protocols
+This page has been moved to the official wiki: http://wiki.tox.im/index.php/Routing_Protocols
