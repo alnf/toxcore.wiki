@@ -12,9 +12,9 @@ Warning: Tox is still alpha, if you encounter any bugs please report them.
 
 [uTox 64bit](https://jenkins.libtoxcore.so/job/uTox_linux_amd64/lastSuccessfulBuild/artifact/utox/utox_linux_amd64.tar.xz)
 
-### Android (experimental)
+### Android
 uTox has more features, antox has a more mobile friendly ui.
 
-[uTox](https://jenkins.libtoxcore.so/job/uTox_android/lastSuccessfulBuild/artifact/future.apk)
+[uTox (experimental)](https://jenkins.libtoxcore.so/job/uTox_android/lastSuccessfulBuild/artifact/future.apk)
 
 [antox](https://jenkins.libtoxcore.so/job/Android-Antox/lastSuccessfulBuild/artifact/antox.apk)
