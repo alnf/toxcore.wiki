@@ -15,6 +15,6 @@ Warning: Tox is still alpha, if you encounter any bugs please report them.
 ### Android
 uTox has more features, antox has a more mobile friendly ui.
 
-[uTox (experimental)](https://jenkins.libtoxcore.so/job/uTox_android/lastSuccessfulBuild/artifact/future.apk)
+[Antox](https://jenkins.libtoxcore.so/job/Android-Antox/lastSuccessfulBuild/artifact/antox.apk)
 
-[antox](https://jenkins.libtoxcore.so/job/Android-Antox/lastSuccessfulBuild/artifact/antox.apk)
+[uTox (experimental)](https://jenkins.libtoxcore.so/job/uTox_android/lastSuccessfulBuild/artifact/future.apk)
