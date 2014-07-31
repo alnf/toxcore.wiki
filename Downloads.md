@@ -1,4 +1,5 @@
-# Recommended Tox client downloads.
+# Recommended Tox client downloads. 
+Warning: Tox is still alpha, if you encounter any bugs please report them.
 ### Windows
 
 [uTox](https://jenkins.libtoxcore.so/job/utox_update_win32/lastSuccessfulBuild/artifact/utox-updater.zip)
