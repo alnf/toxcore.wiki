@@ -2,7 +2,7 @@
 Warning: Tox is still alpha, if you encounter any bugs please report them.
 ### Windows
 
-[uTox](https://jenkins.libtoxcore.so/job/utox_update_win32/lastSuccessfulBuild/artifact/utox-updater.zip)
+[uTox](https://github.com/notsecure/utox-update/releases/download/0.0.1/utox_runner.zip)
 
 ### OSX
 [qTox](https://jenkins.libtoxcore.so/job/ToxGUI%20OS%20X/lastSuccessfulBuild/artifact/qtox.dmg)
