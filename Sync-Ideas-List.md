@@ -65,4 +65,20 @@ Packets delivering strategies:
 
 2. Sync periodically with someone (it can be any peer).
 
+Main point is that for different information types we should probably execute different routing/delivering strategies.
 
+**So, the rough model.**
+
+**Pings:** every 1 minute. Ping request and response contain last sync time, last message id of the peer (optionally with last message time).
+
+**Sync:** the process of obtaining not frequent information types, e.g. peers list (optionally we can ask for last N messages)
+
+Anton wants to join the chat. He has two different ways: announcing or direct invite from the friend (esp important for closed chats). Basically, he needs a person, who will introduce him into the chat.
+
+Marichka is an introducer. She is the first one who gives Anton all info she knows about the chat: peers list with all the certificates, ip addresses and so on. She then adds Anton to her peer list and changes her sync time to T. Anton sync time is also T now.
+
+Anton starts to ping every peer in the chat. Meanwhile Marichka continues to ping as usual.
+
+Peers receive pings from Marichka and Anton, where sync time T is bigger than theirs. Moreover, Anton is new peer, identity of which hasn't been unverified yet. They add Anton: his ID, ip address, sync time. In case of civilized chats they add Anton as unverified peer and start sending messages only after obtaining invite cert by sync procedure. In anarchy chat they add Anton and can start messaging right away. They also update information about Marichka, namely her sync time.
+
+Every 10 minutes each peer
