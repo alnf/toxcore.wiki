@@ -64,3 +64,5 @@ Third, how can we insure packets delivering:
 1. Resend packets until we get ack.
 
 2. Sync periodically with someone (it can be any peer).
+
+
