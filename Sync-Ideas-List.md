@@ -86,3 +86,6 @@ Anton starts to ping every peer in the chat. Meanwhile Marichka continues to pin
 **Messaging.** Anton sends message by sending packets to all the peers with message id. He waits for ack and resend message 2 times if there is no ack. If still no ack from some peers - those peers should be marked as offline (we don't have to wait for ping). At the same time, if peers receive ping from Anton, where Anton's last message ID is bigger than peers' one, they initiate sync message procedure, i.e. ask Anton to send N last messages.
 
 **Custom Messaging.** It is mostly send certificate messages. E.g. Anton just joined the chat. He wants to distribute his invite cert (in case of strictly regulated chats), so everybody can start sending messages to him. He also send this to all peers. However, in this case I would rather do not care about delivering (or at least resend the message only once), cause peers will get Anton's cert by sync procedure anyway.
+
+We should not queue messages we get from peers in order to line up them properly. It should be done on the client level. However, queuing messages while sending (in order to resend messages with no ack) is ok.
+
