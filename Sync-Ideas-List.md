@@ -43,7 +43,7 @@ Exchange information types in gc:
 
 2. **Certificates (ban, op/unop, silence)**. Upper threshold: appears each ~1 hour. Lower threshold: days. Certs must to be distributed among everybody, however time lag is not as critical as in #1. 
 
-3. **New members**. Upper threshold: appears each ~30 min. Lower threshold: days.
+3. **New members**. Upper threshold: appears each ~1 min. Lower threshold: days.
 
 4. **A/V**. Let's save it for later.
 
