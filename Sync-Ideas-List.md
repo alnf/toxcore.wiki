@@ -69,7 +69,7 @@ Main point is that for different information types we should probably execute di
 
 **So, the rough model.**
 
-**Pings:** every 1 minute. Ping request and response contain last sync time, last message id of the peer (optionally with last message time).
+**Pings:** every 1 minute. Ping request and response contain last sync time, last message id of the peer (or rather last message time).
 
 **Sync:** the process of obtaining not frequent information types, e.g. peers list (optionally we can ask for last N messages)
 
