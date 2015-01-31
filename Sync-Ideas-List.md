@@ -37,21 +37,21 @@ At this point alice has 3 and 4 in queue even though she has acked 0 1 and the r
 # Idea 2
 **aln's very rough, but definitely much better than previous one :D**
 
-First of all we should define different kinds of information circulating in the chat:
+Exchange information types in gc:
 
-1. **Messages**. High frequency. Time dependant (should be lined up properly). Obtaining missing messages (due to packet loss, being offline etc) is highly desirable.
+1. **Messages**. Upper threshold: appears each ~1 seconds. Lower threshold: hours or even days. Time dependent (should be lined up properly, however ~2 seconds lag could be acceptable). Obtaining missing messages (due to packet loss, being offline etc) is highly desirable.
 
-2. **Certificates (ban, op/unop, silence)**. Low frequency. Everybody has to have it, however, time lag might be not so critical as in #1 case.
+2. **Certificates (ban, op/unop, silence)**. Upper threshold: appears each ~1 hour. Lower threshold: days. Certs must to be distributed among everybody, however time lag is not as critical as in #1. 
 
-3. **New members**. Includes log ins and first join. Medium frequency.
+3. **New members**. Upper threshold: appears each ~30 min. Lower threshold: days.
 
 4. **A/V**. Let's save it for later.
 
-5. **Pings**. Very high frequency.
+5. **Pings**. Depends on the purpose, however average frequency is ~1 min.
 
-Second, how can the packets be routed inside group chat?
+Possible routing strategies:
 
-1. Send message to one peer only.
+1. Send message to one peer only (aka PM).
 
 2. Send to all peers.
 
@@ -59,7 +59,7 @@ Second, how can the packets be routed inside group chat?
 
 4. Some other sophisticated routing (e.g. based on trust chain).
 
-Third, how can we insure packets delivering:
+Packets delivering strategies:
 
 1. Resend packets until we get ack.
 
