@@ -79,6 +79,8 @@ Marichka is an introducer. She is the first one who gives Anton all info she kno
 
 Anton starts to ping every peer in the chat. Meanwhile Marichka continues to ping as usual.
 
-Peers receive pings from Marichka and Anton, where sync time T is bigger than theirs. Moreover, Anton is new peer, identity of which hasn't been unverified yet. They add Anton: his ID, ip address, sync time. In case of civilized chats they add Anton as unverified peer and start sending messages only after obtaining invite cert by sync procedure. In anarchy chat they add Anton and can start messaging right away. They also update information about Marichka, namely her sync time.
+**Pings.** Peers receive pings from Marichka and Anton, where sync time T is bigger than theirs. Moreover, Anton is new peer, identity of which hasn't been unverified yet. They add Anton: his ID, ip address, sync time. In case of civilized chats they add Anton as unverified peer and start sending messages only after obtaining invite cert by sync procedure (however, it can be more flexible, you may choose if you want to send messages to unverified peer). In anarchy chat they add Anton and can start messaging right away. They also update information about Marichka, namely her sync time.
 
-Every 10 minutes each peer
+**Sync procedure.** Every 10 minutes (or more) each peer choose 2 random peers with sync time > his own sync time and send sync request. He then updates his own information about the chat if founds anything new (new peers, certs). Apart from that there is sync message procedure, where you ask particular peer to send his N last messages, however, such sync is on demand procedure.
+
+**Messaging.** Anton sends message by sending packets to all the peers with message id. He waits for ack and resend message 2 times if there is no ack. If still no ack from some peers - those peers should be marked as offline (we don't have to wait for ping). At the same time, if peers receive ping from Anton, where Anton's last message ID is bigger than peers' one, 
