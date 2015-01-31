@@ -35,3 +35,12 @@ At this point alice has 3 and 4 in queue even though she has acked 0 1 and the r
 * This would ensure that each individual peer's broadcasts are processed in the correct order, but not the overall group's. Because of the fact that broadcast ID's are independent of the group, you may receive Alice's broadcast before Bob's even though Bob sent his first (which got dropped).
 
 # Idea 2
+**aln's very rough, but definitely much better than previous one :D**
+
+First of all we should define different kinds of information circulating in the chat:
+1. **Messages**. High frequency. Time dependant (should be lined up properly). Obtaining missing messages (due to packet loss, being offline etc) is highly desirable.
+2. **Certificates (ban, op/unop, silence)**. Low frequency. Everybody has to have it, however, time lag might be not so critical as in #1 case.
+3. **New members**. Includes log ins and first join. Medium frequency.
+4. **A/V**. Let's save it for later.
+
+
