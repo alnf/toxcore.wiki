@@ -38,9 +38,29 @@ At this point alice has 3 and 4 in queue even though she has acked 0 1 and the r
 **aln's very rough, but definitely much better than previous one :D**
 
 First of all we should define different kinds of information circulating in the chat:
+
 1. **Messages**. High frequency. Time dependant (should be lined up properly). Obtaining missing messages (due to packet loss, being offline etc) is highly desirable.
+
 2. **Certificates (ban, op/unop, silence)**. Low frequency. Everybody has to have it, however, time lag might be not so critical as in #1 case.
+
 3. **New members**. Includes log ins and first join. Medium frequency.
+
 4. **A/V**. Let's save it for later.
 
+5. **Pings**. Very high frequency.
 
+Second, how can the packets be routed inside group chat?
+
+1. Send message to one peer only.
+
+2. Send to all peers.
+
+3. Send to close peers (close peers resend message to their close peers).
+
+4. Some other sophisticated routing (e.g. based on trust chain).
+
+Third, how can we insure packets delivering:
+
+1. Resend packets until we get ack.
+
+2. Sync periodically with someone (it can be any peer).
