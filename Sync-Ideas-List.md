@@ -7,7 +7,7 @@ All peers store these broadcasts in a queue until they receive an ack for the gi
 
 When Alice receives a broadcast from Bob she checks the ID (new_id) against the last acked ID (prev_id) from Bob.
 
-If new_id < prev_id + 1 we discard the packet as it's a duplicate
+If new_id < prev_id + 1 we discard the packet because we are guaranteed to have already acked it. However we still need to send another ack because our previous ack may be been lost.
 
 If new_id > prev_id + 1 this indicates that we missed one or more broadcasts from Bob. Therefore we store the current message in a queue instead of processing and acking it, and wait for Bob to rebroadcast the missed messages.
 
