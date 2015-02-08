@@ -225,9 +225,12 @@ Encrypted with ENC_SECRET_KEY of the sender and ENC_PUBLIC_KEY of the receiver:
 * **Announce request**
 
 `
-Plaintext Header:
-[NET_PACKET_GCA_ANNOUNCE (1 byte)]
-[Sender DHT ENC_PUBLIC_KEY (32 bytes)]
+Plaintext Header:  
+
+[NET_PACKET_GCA_ANNOUNCE (1 byte)]  
+
+[Sender DHT ENC_PUBLIC_KEY (32 bytes)]  
+
 [Random nonce (24 bytes)]`
 
 `
