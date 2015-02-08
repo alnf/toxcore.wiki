@@ -203,8 +203,10 @@ Plaintext Header:
 Encrypted with ENC_SECRET_KEY of the sender and ENC_PUBLIC_KEY of the receiver:
 [GP_BROADCAST (1 byte)]
 [Sender EXT_PUBLIC_KEY (64 bytes)]
-[Message ID (1 byte)]
-[Data to send to everyone (arbitrary bytes)]`
+[broadcast_type (1 byte)]
+[Message_id (8 bytes)]
+[Timestamp (8 bytes)]
+[Data (arbitrary bytes)]`
 
 * Broadcast types
 
