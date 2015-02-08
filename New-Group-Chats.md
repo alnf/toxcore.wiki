@@ -104,17 +104,17 @@ Certificate type + Target key + Source key + Time stamp + Source signature:
 
 `
 Plaintext Header:
-[NET_PACKET_GC_MESSAGE (1 byte)]
-[hash_id (4 bytes)]
-[Sender EXT_PUB_KEY (64 bytes)]
+[NET_PACKET_GC_MESSAGE (1 byte)]  
+[hash_id (4 bytes)]  
+[Sender EXT_PUB_KEY (64 bytes)]  
 [Random nonce (24 bytes)]`
 
 `
-Encrypted with ENC_SECRET_KEY of sender and ENC_PUBLIC_KEY of receiver:
-[GP_INVITE_REQUEST (1 byte)]
-[invite_cert (SEMI_INVITE_CERT_SIGNED_SIZE bytes)]
-[Sender nick_len (2 bytes)]
-[Sender nick (nick_len bytes)]
+Encrypted with ENC_SECRET_KEY of sender and ENC_PUBLIC_KEY of receiver:  
+[GP_INVITE_REQUEST (1 byte)]  
+[invite_cert (SEMI_INVITE_CERT_SIGNED_SIZE bytes)]  
+[Sender nick_len (2 bytes)]  
+[Sender nick (nick_len bytes)]  
 [Sender status (1 byte)]`
 
 * **Invite response**
