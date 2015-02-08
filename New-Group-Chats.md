@@ -104,9 +104,9 @@ Certificate type + Target key + Source key + Time stamp + Source signature:
 
 `
 Plaintext Header:
-[NET_PACKET_GC_MESSAGE (1 byte)]  
-[hash_id (4 bytes)]  
-[Sender EXT_PUB_KEY (64 bytes)]  
+[NET_PACKET_GC_MESSAGE (1 byte)]
+[hash_id (4 bytes)]
+[Sender EXT_PUB_KEY (64 bytes)]
 [Random nonce (24 bytes)]`
 
 `
@@ -226,11 +226,8 @@ Encrypted with ENC_SECRET_KEY of the sender and ENC_PUBLIC_KEY of the receiver:
 
 `
 Plaintext Header:  
-
 [NET_PACKET_GCA_ANNOUNCE (1 byte)]  
-
 [Sender DHT ENC_PUBLIC_KEY (32 bytes)]  
-
 [Random nonce (24 bytes)]`
 
 `
@@ -302,9 +299,8 @@ Encrypted with DHT ENC_SECRET_KEY of the sender and DHT ENC_PUBLIC_KEY of the re
 [ping_id (8 bytes)]`
 
 ## Use-cases
-###Joining a group:
-* Alice initiates a join request either by using the public **chatid**, or by accepting a join request from a friend
-* Alice sends Bob invite request
+###Joining a groupchat:
+* Alice sends Bob invite request (knows Bob directly or gets Bob info from announcing mechanism)
 * Bob replies with invite response
 * Alice sends Bob sync request
 * Bob replies with sync response
@@ -313,9 +309,9 @@ Encrypted with DHT ENC_SECRET_KEY of the sender and DHT ENC_PUBLIC_KEY of the re
 
 ###Announcing and finding group chat online members:
 * Alice is a member of a group chat with **chatid**
-* Alice goes online and sends an _announce request_ to _n_ of her close DHT nodes
+* Alice goes online and sends an _announce request_ to _n_ of her close DHT nodes, who are closest to **chatid**
 * Any node who receives an _announce request_ will try to relay the request to any of its _n_ close DHT nodes whose IDs are closer to the **chatid** than itself. If a node has no close DHT nodes that are closer than itself, it becomes the bucket node.
-* Bucket nodes save Alice's **clientid** together with the **chatid** in the **announced_nodes** list
-* Bob wants to join group chat with **chatid**. He sends a _get announced nodes request_ to _n_ of his close DHT nodes
+* Bucket nodes save Alice's **peerid** together with the **chatid** and ip address in the **announced_nodes** list
+* Bob wants to join group chat with **chatid**. He sends a _get announced nodes request_ to _n_ of his close DHT nodes, which are closest to **chatid**. In the request he s
 * Any node who receives a _get announced nodes request_ will first check if they're storing the requested group's node. If not, it will relay the request to its _n_ close DHT nodes whose IDs are closer to the **chatid** than itself.
-* Nodes who have a match for Bob's request will respond to Bob with all of its matching **clientid's** of nodes who match Alice's **chatid** with a _send announced nodes resonse_
+* Nodes who have a match for Bob's request will respond to Bob with all of its matching **peerid**s of nodes who match Alice's **chatid** with a _send announced nodes resonse_
