@@ -36,6 +36,7 @@
 * GP_SYNC_REQUEST 4
 * GP_SYNC_RESPONSE 5
 * GP_FRIEND_INVITE 6
+* GP_MESSAGE_ACK 7
 
 **Group announce packets**
 
@@ -190,6 +191,21 @@ Encrypted with real ENC_SECRET_KEY of sender and real ENC_PUBLIC_KEY of receiver
 [chat_id EXT_PUBLIC_KEY (64 bytes)]
 [self GC_Announce_Node (GC_Announce_Node bytes)]`
 
+* **Message Acknowledgment**
+
+`
+Plaintext Header:
+[NET_PACKET_GC_MESSAGE (1 byte)]
+[hash_id (4 bytes)]
+[Sender EXT_PUB_KEY (64 bytes)]
+[Random nonce (24 bytes)]`
+
+`
+Encrypted with ENC_SECRET_KEY of sender and ENC_PUBLIC_KEY of receiver:
+[GP_MESSAGE_ACK (1 byte)]
+[Sender EXT_PUB_KEY (64 bytes)]
+[Message_id (8 bytes)]
+`
 * **General Broadcast**
 
 `
