@@ -1,4 +1,4 @@
-# Group chat general rules:
+## Group chat general rules:
 
 1. Upon chat creation, the would-be founder generates a new permanent keypair, the public part of which is considered the **chatid**. However, founder also generates his own keypair, which is neccessary for specific chat types (will be described below).
 2. Every new peer connecting to the group chat generates a new keypair (public part is considered *peerid*), which is unique to a given groupchat. Keypair could be persistent as well as temporary, depending on the user preferences (security level) and chat type.
