@@ -1,5 +1,3 @@
-# Protocol
-
 ### Packets types
 
 **Group packet**
