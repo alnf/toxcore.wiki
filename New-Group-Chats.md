@@ -1,4 +1,4 @@
-**GC** stands for _Group Chat_.
+Documentation on new distributed tox group chats (GC).
 
 * [General GC rules](https://github.com/alnf/toxcore/wiki/New-Group-Chats)
 * [Announcing mechanism](https://github.com/alnf/toxcore/wiki/New-Group-Chats)
