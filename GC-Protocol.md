@@ -2,26 +2,28 @@
 
 **Group packet**
 
-* NET_PACKET_GC_MESSAGE 80
+* NET_PACKET_GC_MESSAGE 86
 
 **Group sub-packets**
 
-* GP_BROADCAST 0
-* GP_INVITE_REQUEST 1
-* GP_INVITE_RESPONSE 2
-* GP_INVITE_RESPONSE_REJECT 3
-* GP_SYNC_REQUEST 4
-* GP_SYNC_RESPONSE 5
-* GP_FRIEND_INVITE 6
-* GP_MESSAGE_ACK 7
+* GP_BROADCAST
+* GP_INVITE_REQUEST
+* GP_INVITE_RESPONSE
+* GP_INVITE_RESPONSE_REJECT
+* GP_SYNC_REQUEST
+* GP_SYNC_RESPONSE
+* GP_FRIEND_INVITE
+* GP_NEW_PEER
+* GP_PING
+* GP_MESSAGE_ACK
 
 **Group announce packets**
 
-* NET_PACKET_GCA_ANNOUNCE        81 
-* NET_PACKET_GCA_GET_NODES       82
-* NET_PACKET_GCA_SEND_NODES      83 
-* NET_PACKET_GCA_PING_REQUEST    84
-* NET_PACKET_GCA_PING_RESPONSE   85  
+* NET_PACKET_GCA_ANNOUNCE        87 
+* NET_PACKET_GCA_GET_NODES       88
+* NET_PACKET_GCA_SEND_NODES      89 
+* NET_PACKET_GCA_PING_REQUEST    90
+* NET_PACKET_GCA_PING_RESPONSE   91  
 
 ### Certificates types
 
@@ -90,6 +92,7 @@ Plaintext Header:
 `
 Encrypted with ENC_SECRET_KEY of sender and ENC_PUBLIC_KEY of receiver:  
 [GP_INVITE_REQUEST (1 byte)]  
+[Message_id (8 bytes)]
 [invite_cert (SEMI_INVITE_CERT_SIGNED_SIZE bytes)]  
 [Sender nick_len (2 bytes)]  
 [Sender nick (nick_len bytes)]  
@@ -107,6 +110,7 @@ Plaintext Header:
 `
 Encrypted with ENC_SECRET_KEY of sender and ENC_PUBLIC_KEY of receiver:
 [GP_INVITE_RESPONSE (1 byte)]
+[Message_id (8 bytes)]
 [invite_cert (INVITE_CERT_SIGNED_SIZE bytes)]]`
 
 * **Invite response reject**
@@ -121,6 +125,7 @@ Plaintext Header:
 `
 Encrypted with ENC_SECRET_KEY of sender and ENC_PUBLIC_KEY of receiver:
 [GP_INVITE_RESPONSE_REJECT (1 byte)]
+[Message_id (8 bytes)]
 [Sender EXT_PUBLIC_KEY (64 bytes)]
 [GROUP_JOIN_REJECTED type (1 byte)]`
 
@@ -136,6 +141,7 @@ Plaintext Header:
 `
 Encrypted with ENC_SECRET_KEY of the sender and ENC_PUBLIC_KEY of the receiver:
 [GP_SYNC_REQUEST (1 byte)]
+[Message_id (8 bytes)]
 [Sender EXT_PUBLIC_KEY (64 bytes)]
 [last_synced_time (8 bytes)]`
 
@@ -151,6 +157,7 @@ Plaintext Header:
 `
 Encrypted with ENC_SECRET_KEY of sender and ENC_PUBLIC_KEY of receiver:
 [GP_SYNC_RESPONSE (1 byte)]
+[Message_id (8 bytes)]
 [Sender EXT_PUB_KEY (64 bytes)]
 [last_synced_time (8 bytes)]
 [topic_len (2 bytes)]
@@ -160,7 +167,7 @@ Encrypted with ENC_SECRET_KEY of sender and ENC_PUBLIC_KEY of receiver:
 [num_peers (4 bytes)]
 [peerlist (GC_GroupPeer * num_peers bytes)]`
 
-* **Friend invite**
+* **Friend invite** (incomplete)
 
 `
 Encrypted with real ENC_SECRET_KEY of sender and real ENC_PUBLIC_KEY of receiver:
@@ -180,9 +187,37 @@ Plaintext Header:
 `
 Encrypted with ENC_SECRET_KEY of sender and ENC_PUBLIC_KEY of receiver:
 [GP_MESSAGE_ACK (1 byte)]
-[Sender EXT_PUB_KEY (64 bytes)]
 [Message_id (8 bytes)]
+[Sender EXT_PUB_KEY (64 bytes)]
+[Expected_id (8 bytes)]`
+
+* **Ping**
+
 `
+[NET_PACKET_GC_MESSAGE (1 byte)]
+[hash_id (4 bytes)]
+[Sender EXT_PUB_KEY (64 bytes)]
+[Random nonce (24 bytes)]`
+
+`
+Encrypted with ENC_SECRET_KEY of sender and ENC_PUBLIC_KEY of receiver:
+[GP_PING (1 byte)]
+[Message_id (8 bytes)]
+[Sender EXT_PUB_KEY (64 bytes)]`
+
+* **New Peer**
+
+`
+[NET_PACKET_GC_MESSAGE (1 byte)]
+[hash_id (4 bytes)]
+[Sender EXT_PUB_KEY (64 bytes)]
+[Random nonce (24 bytes)]`
+
+`
+[GP_NEW_PEER (1 byte)]
+[Message_id (8 bytes)]
+[Peer data (size of 1 packed peer)]`
+
 * **General Broadcast**
 
 `
@@ -195,17 +230,15 @@ Plaintext Header:
 `
 Encrypted with ENC_SECRET_KEY of the sender and ENC_PUBLIC_KEY of the receiver:
 [GP_BROADCAST (1 byte)]
+[Message_id (8 bytes)]
 [Sender EXT_PUBLIC_KEY (64 bytes)]
 [broadcast_type (1 byte)]
-[Message_id (8 bytes)]
 [Timestamp (8 bytes)]
 [Data (arbitrary bytes)]`
 
 * Broadcast types
 
-* GM_PING - ping sent every ~60 seconds by every peer `[(no data)]`
 * GM_STATUS - status change `[uint8_t status_type (1 byte)]`
-* GM_NEW_PEER - Announce a new peer to the entire group `[peer (sizeof(Group_Peer) bytes)]`
 * GM_CHANGE_NICK - name change `[uint8_t *nick (length bytes)]`
 * GM_CHANGE_TOPIC - Topic change `[uint8_t *topic (length bytes)]`
 * GM_PLAIN_MESSAGE - Group chat message `[uint8_t *message (length bytes)]`
