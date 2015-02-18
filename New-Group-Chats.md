@@ -1,3 +1,10 @@
+From here now **GC** stands for _Group Chat_.
+
+[General GC rules](https://github.com/alnf/toxcore/wiki/New-Group-Chats)
+[Announcing mechanism](https://github.com/alnf/toxcore/wiki/New-Group-Chats)
+[Custom lossless and sync](https://github.com/alnf/toxcore/wiki/New-Group-Chats)
+[Protocol description](https://github.com/alnf/toxcore/wiki/New-Group-Chats)
+
 # Group chat general rules:
 
 1. Upon chat creation, the would-be founder generates a new permanent keypair, the public part of which is considered the **chatid**. However, founder also generates his own keypair, which is neccessary for specific chat types (will be described below).
