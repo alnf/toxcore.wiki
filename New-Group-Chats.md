@@ -1,12 +1,9 @@
 **GC** stands for _Group Chat_.
 
-[General GC rules](https://github.com/alnf/toxcore/wiki/New-Group-Chats)
-
-[Announcing mechanism](https://github.com/alnf/toxcore/wiki/New-Group-Chats)
-
-[Custom lossless and sync](https://github.com/alnf/toxcore/wiki/New-Group-Chats)
-
-[Protocol description](https://github.com/alnf/toxcore/wiki/New-Group-Chats)
+* [General GC rules](https://github.com/alnf/toxcore/wiki/New-Group-Chats)
+* [Announcing mechanism](https://github.com/alnf/toxcore/wiki/New-Group-Chats)
+* [Custom lossless and sync](https://github.com/alnf/toxcore/wiki/New-Group-Chats)
+* [Protocol description](https://github.com/alnf/toxcore/wiki/New-Group-Chats)
 
 # Group chat general rules:
 
