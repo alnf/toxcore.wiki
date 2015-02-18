@@ -187,8 +187,8 @@ Plaintext Header:
 `
 Encrypted with ENC_SECRET_KEY of sender and ENC_PUBLIC_KEY of receiver:
 [GP_MESSAGE_ACK (1 byte)]
-[Message_id (8 bytes)]
 [Sender EXT_PUB_KEY (64 bytes)]
+[Message_id (8 bytes)]
 [Expected_id (8 bytes)]`
 
 * **Ping**
