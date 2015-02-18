@@ -6,6 +6,7 @@
 * Bob replies with sync response
 * Alice joins group and broadcasts herself to the rest of the group (GM_NEW_PEER)
 * Chat members get Alice's message, check her certificate and add her as a new peer
+
 ###Announcing and finding group chat online members:
 * Alice is a member of a group chat with **chatid**
 * Alice goes online and sends an _announce request_ to _n_ of her close DHT nodes, who are closest to **chatid**
