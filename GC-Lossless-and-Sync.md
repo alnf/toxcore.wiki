@@ -1,5 +1,6 @@
-# Idea 1
-**Jfreegman's simple lossless UDP (no congestion control)**
+## Introduction
+
+## Simple lossless UDP (no congestion control)
 
 All group packets contain a message_id (64-bit unsigned int) in byte positions 1-8 of the encrypted portion of the packet, which is added in the wrap_group_packet() function. Message_id's are unique between peer connections, meaning peer1 & peer2 will have a separate sequence than peer1 & peer3. The ID starts at 1 and increments with each new message. 
 
