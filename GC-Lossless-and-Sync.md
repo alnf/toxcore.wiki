@@ -37,25 +37,7 @@ In addition, the function gcc_resend_packets() is called many times per second f
 
 [2] The array index for packets stored with add_to_ary() will be the message_id modulo the size of the buffer.
 
-# Idea 2
-**aln's very rough, but definitely much inferior to previous one :D**
 
-
-Possible routing strategies:
-
-1. Send message to one peer only (aka PM).
-
-2. Send to all peers.
-
-3. Send to close peers (close peers resend message to their close peers).
-
-4. Some other sophisticated routing (e.g. based on trust chain).
-
-Packets delivering strategies:
-
-1. Resend packets until we get ack.
-
-2. Sync periodically with someone (it can be any peer).
 
 Main point is that for different information types we should probably execute different routing/delivering strategies.
 
