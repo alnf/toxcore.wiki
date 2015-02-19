@@ -2,7 +2,7 @@ We cannot physically force people to do smth in distibuted chat. It means if we 
 
 The chat rules should be stored in **chat manifest** and distributed among everybody, e.g. peer should receive chat manifest when joining for the first time. The chat manifest should be signed with the *chatid*, so nobody can change it.
 
-*Chat Manifest*
+**Chat Manifest**
 
 * Access type: `[Private, Public]`. Private means we do not allow to join via announcing or more concretely chat peers do not announce themselves into dht. Joining is possible only with direct friend invite.
 * checkInvites: `[True, False]`. Check if the peer has legit invite, i.e. the peer was invited by legit peer (backtracking!).
