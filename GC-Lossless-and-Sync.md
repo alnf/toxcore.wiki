@@ -9,6 +9,21 @@
 * **Pings**. `GP_PING`. Frequency is ~1 min. Used to determine peers time out. Contains also last sync type of the peer and last message id. Don't have to be lossless.
 * **Sync**. `GP_SYNC_REQUEST, GP_SYNC_RESPONSE`. Exchange all chat info (might be differentiated into several sync types in the future). Frequency: ~10 min or when joining the chat. Lossless.
 
+### General description
+
+Anton wants to join the chat. He has two different ways: announcing or direct invite from the friend (esp important for closed chats). Basically, he needs a person, who will introduce him into the chat.
+
+Marichka is an introducer. She is the first one who gives Anton all info she knows about the chat: peers list with all the certificates, ip addresses and so on. She then adds Anton to her peer list and changes her sync time to T. Anton sync time is also T now.
+
+Anton sends `GP_NEW_PEER` packet to all the chat peer in order to announce himself. Anton starts to ping every peer in the chat. Meanwhile Marichka continues to ping as usual.
+
+**Pings.** Peers receive pings from Marichka and Anton, where sync time T is bigger than theirs, so they update Marichka and Anton sync time.
+
+**Sync procedure.** Every 10 minutes (or more) each peer choose 2 random peers with sync time > his own sync time and send sync request. He then updates his own information about the chat if founds anything new (new peers, certs). Apart from that there is sync message procedure, where you ask particular peer to send his N last messages, however, such sync is on demand procedure.
+
+**Messaging.** Anton sends message by sending packets to all the peers (each packet has its own message id). He waits for ack and resend message if there is no ack. If still no ack from some peers - those peers should be marked as offline (we don't have to wait for ping). At the same time, if peers receive ping from Anton, where Anton's last message ID is bigger than peers' one, they initiate sync message procedure, i.e. ask Anton to send N last messages. Also if peers recevice out of order message they request for missing message.
+
+**Certificates.** E.g. Anton just joined the chat. He wants to distribute his invite cert (in case of strictly regulated chats), so everybody can start sending messages to him. He also send this to all peers using lossless.
 
 ## Simple lossless UDP (no congestion control)
 
@@ -36,29 +51,3 @@ In addition, the function gcc_resend_packets() is called many times per second f
 [1] An exception is made for "handshake" packets that you receive from new peers.
 
 [2] The array index for packets stored with add_to_ary() will be the message_id modulo the size of the buffer.
-
-
-
-Main point is that for different information types we should probably execute different routing/delivering strategies.
-
-**So, the rough model.**
-
-**Pings:** every 1 minute. Ping request and response contain last sync time, last message id of the peer (or rather last message time).
-
-**Sync:** the process of obtaining not frequent information types, e.g. peers list (optionally we can ask for last N messages)
-
-Anton wants to join the chat. He has two different ways: announcing or direct invite from the friend (esp important for closed chats). Basically, he needs a person, who will introduce him into the chat.
-
-Marichka is an introducer. She is the first one who gives Anton all info she knows about the chat: peers list with all the certificates, ip addresses and so on. She then adds Anton to her peer list and changes her sync time to T. Anton sync time is also T now.
-
-Anton starts to ping every peer in the chat. Meanwhile Marichka continues to ping as usual.
-
-**Pings.** Peers receive pings from Marichka and Anton, where sync time T is bigger than theirs. Moreover, Anton is new peer, identity of which hasn't been unverified yet. They add Anton: his ID, ip address, sync time. In case of civilized chats they add Anton as unverified peer and start sending messages only after obtaining invite cert by sync procedure (however, it can be more flexible, you may choose if you want to send messages to unverified peer). In anarchy chat they add Anton and can start messaging right away. They also update information about Marichka, namely her sync time.
-
-**Sync procedure.** Every 10 minutes (or more) each peer choose 2 random peers with sync time > his own sync time and send sync request. He then updates his own information about the chat if founds anything new (new peers, certs). Apart from that there is sync message procedure, where you ask particular peer to send his N last messages, however, such sync is on demand procedure.
-
-**Messaging.** Anton sends message by sending packets to all the peers with message id. He waits for ack and resend message 2 times if there is no ack. If still no ack from some peers - those peers should be marked as offline (we don't have to wait for ping). At the same time, if peers receive ping from Anton, where Anton's last message ID is bigger than peers' one, they initiate sync message procedure, i.e. ask Anton to send N last messages.
-
-**Custom Messaging.** It is mostly send certificate messages. E.g. Anton just joined the chat. He wants to distribute his invite cert (in case of strictly regulated chats), so everybody can start sending messages to him. He also send this to all peers. However, in this case I would rather do not care about delivering (or at least resend the message only once), cause peers will get Anton's cert by sync procedure anyway.
-
-We should not queue messages we get from peers in order to line up them properly. It should be done on the client level. However, queuing messages while sending (in order to resend messages with no ack) is ok.
