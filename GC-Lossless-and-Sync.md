@@ -2,12 +2,12 @@
 
 Exchange information types in GC:
 
-*  **Messages**. Includes different kinds of plain messages: text, topic change, nick change etc. Frequency: from ~1 sec up to hours/days. Time dependent, therefore should be lined up properly (however ~2 seconds lag is acceptable). Lossless: obtaining missing messages due to packet loss is highly desirable.
-* **Certificates**. Types: ban, op/unop, silence. Frequency: from ~1 hour up to days. Lossless: certs must be distributed among everybody, however the time lag is not as critical as in #1. 
-* **New members**. Frequency: from ~1 min up to days. Lossless: but we must prevent spamming with new members packets.
+*  **Messages**. GP_BROADCAST -> [GM_PLAIN_MESSAGE, GM_STATUS, ..]. Includes different kinds of plain messages: text, topic change, nick change etc. Frequency: from ~1 sec up to hours/days. Time dependent, therefore should be lined up properly (however ~2 seconds lag is acceptable). Lossless: obtaining missing messages due to packet loss is highly desirable.
+* **Certificates**. GP_BROADCAST -> [GM_ACTION_MESSAGE, GM_OP_CERTIFICATE]. Types: ban, op/unop, silence. Frequency: from ~1 hour up to days. Lossless: certs must be distributed among everybody, however the time lag is not as critical as in #1. 
+* **New members**. GP_NEW_PEER, GP_INVITE_RESPONSE. Frequency: from ~1 min up to days. Lossless: but we must prevent spamming with new members packets.
 * **A/V**. Lossy by nature.
-* **Pings**. Frequency is ~1 min. Used to determine peers time out and sync status, don't have to be lossless.
-* **Sync**. Exchange all chat info (might be differentiated into several sync types in the future). Frequency: ~10 min or when joining the chat. Lossless.
+* **Pings**. GP_PING. Frequency is ~1 min. Used to determine peers time out and sync status, don't have to be lossless.
+* **Sync**. GP_SYNC_REQUEST, GP_SYNC_RESPONSE. Exchange all chat info (might be differentiated into several sync types in the future). Frequency: ~10 min or when joining the chat. Lossless.
 
 
 ## Simple lossless UDP (no congestion control)
