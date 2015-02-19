@@ -8,7 +8,8 @@ The chat rules should be stored in **chat manifest** and distributed among every
 * checkInvites: `[True, False]`. Check if the peer has legit invite, i.e. the peer was invited by legit peer (backtracking!).
 * isModerated: `[True, False]`. Allows having ops and using ban/unbun, silence certs.
 * isCertChainTrimmed: `[True, False]`. Defines whether we trim certificates chain or not. It might be important to track down invites chain.
-* isParoled: `[True, False]`. Ask the password upon receiving invite request.
+* isParoled: `[True, False]`. Requires a password to join.
+* maxPeers: `[integer]`. Sets a maximum peer count for the group.
 
 So, based on **chat manifest** it is easy to suggest following widespread chat types
 
