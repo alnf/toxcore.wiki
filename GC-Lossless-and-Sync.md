@@ -1,5 +1,15 @@
 ## Introduction
 
+Exchange information types in GC:
+
+*  **Messages**. Includes different kinds of plain messages: text, topic change, nick change etc. Frequency: from ~1 sec up to hours/days. Time dependent, therefore should be lined up properly (however ~2 seconds lag is acceptable). Lossless: obtaining missing messages due to packet loss is highly desirable.
+* **Certificates**. Types: ban, op/unop, silence. Frequency: from ~1 hour up to days. Lossless: certs must be distributed among everybody, however the time lag is not as critical as in #1. 
+* **New members**. Frequency: from ~1 min up to days. Lossless: but we must prevent spamming with new members packets.
+* **A/V**. Lossy by nature.
+* **Pings**. Frequency is ~1 min. Used to determine peers time out and sync status, don't have to be lossless.
+* **Sync**. Exchange all chat info (might be differentiated into several sync types in the future). Frequency: ~10 min or when joining the chat. Lossless.
+
+
 ## Simple lossless UDP (no congestion control)
 
 All group packets contain a message_id (64-bit unsigned int) in byte positions 1-8 of the encrypted portion of the packet, which is added in the wrap_group_packet() function. Message_id's are unique between peer connections, meaning peer1 & peer2 will have a separate sequence than peer1 & peer3. The ID starts at 1 and increments with each new message. 
@@ -30,17 +40,6 @@ In addition, the function gcc_resend_packets() is called many times per second f
 # Idea 2
 **aln's very rough, but definitely much inferior to previous one :D**
 
-Exchange information types in gc:
-
-1. **Messages**. Upper threshold: appears each ~1 seconds. Lower threshold: hours or even days. Time dependent (should be lined up properly, however ~2 seconds lag could be acceptable). Obtaining missing messages (due to packet loss, being offline etc) is highly desirable.
-
-2. **Certificates (ban, op/unop, silence)**. Upper threshold: appears each ~1 hour. Lower threshold: days. Certs must to be distributed among everybody, however time lag is not as critical as in #1. 
-
-3. **New members**. Upper threshold: appears each ~1 min. Lower threshold: days.
-
-4. **A/V**. Let's save it for later.
-
-5. **Pings**. Depends on the purpose, however average frequency is ~1 min.
 
 Possible routing strategies:
 
