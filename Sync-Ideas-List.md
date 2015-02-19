@@ -1,41 +1,33 @@
 # Idea 1
-**Jfreegman's very rough, high level design plan that's basically like simple TCP**
+**Jfreegman's simple lossless UDP (no congestion control)**
 
-All peer broadcasts containing important information (e.g. messages, nick changes, but not pings) have an ID attached to them. The ID starts at 0 and increments with each message.
+All group packets contain a message_id (64-bit unsigned int) in byte positions 1-8 of the encrypted portion of the packet, which is added in the wrap_group_packet() function. Message_id's are unique between peer connections, meaning peer1 & peer2 will have a separate sequence than peer1 & peer3. The ID starts at 1 and increments with each new message. 
 
-All peers store these broadcasts in a queue until they receive an ack for the given broadcast from each peer in the group (or some timeout value is reached, which should be equivalent to a ping timeout).
+There are two types of group packets, lossy and lossless, which are treated differently in the group packet handler. The lossless packet types are: `GP_BROADCAST, GP_SYNC_RESPONSE, GP_SYNC_REQUEST, GP_NEW_PEER, GP_INVITE_RESPONSE.`
 
-When Alice receives a broadcast from Bob she checks the ID (new_id) against the last acked ID (prev_id) from Bob.
+### Receiving
+When a peer receives a lossless packet, the packet is first unwrapped/decrypted, then a call to gcc_handle_recv_message() is made.[1] This function compares the message_id of the packet to the message_id that the peer expected according to its current sequence and decides how it should be handled:
 
-If new_id < prev_id + 1 we discard the packet because we are guaranteed to have already acked it. However we still need to send another ack because our previous ack may have been lost.
+* If the packet's message_id is a lower value than the expected message_id, the packet is discarded as a duplicate and an ack is sent back to the sender containing the received packet's message_id and a null value in the expected_id field (this is necessary because acks are lossy and therefore our first ack may have been lost).
 
-If new_id > prev_id + 1 this indicates that we missed one or more broadcasts from Bob. Therefore we store the current message in a queue instead of processing and acking it, and wait for Bob to rebroadcast the missed messages.
+* If the message is a higher value than the expected message_id, this indicates that the peer has missed one or more packets from the sender. Therefore the function add_to_ary() will store the packet in the sender's inbound packet array (recv_ary).[2] An ack is then sent back to the sender containing the received packet's message_id and the message_id that we expected to get. The packet is not handled.
 
-Bob notices that he didn't get an ack from Alice after some interval and re-sends the packet to her. The interval will double in time each send attempt to conserve bandwidth.
+* If the message is in correct sequence, an ack is sent back to the sender containing the received packet's message_id and a null value in the expected_id field. The packet is then immediately handled, and a call to gcc_check_recv_ary() is made. This function checks the peer's recv_ary() and handles any previously stored packets that now follow the correct sequence.
 
-Peers should treat rebroadcasts as normal packets (both when sending and receiving). However this means that peers must check their inbound queues after every broadcast they receive because simply getting the correct ID does not indicate that we're caught up.
+### Sending/Re-sending
+When a peer sends a lossless packet with the send_lossless_group_packet() function the packet is first wrapped/encrypted, then a call to gcc_add_send_ary() is made. This function stores the encrypted packet with the add_to_ary() function in the specified peer's outbound packet array (send_ary).[2] The packet is then sent to the recipient.
 
-Example:
+When a peer receives a message ack, the packet with the ack's message_id is removed from send_ary. If the ack contains a non-null value in the expected_id field, the peer will attempt to re-send the packet with the expected_id.
 
-`rcv 0, ack 0`
+In addition, the function gcc_resend_packets() is called many times per second from the do_gc loop. This function attempts to resend packets in the send_ary in intervals of powers of 2. For example, it will attempt to resend a packet after 1 second, 2, 4, 8, 16, 32 etc. until either the packet receives an ack, or the peer times out.
 
-`rcv 1, ack 1`
 
-`rcv 3, que 3`
+[1] An exception is made for "handshake" packets that you receive from new peers.
 
-`rcv 4, que 4`
-
-`rcv 2 (re-broadcast), ack 2`
-
-At this point alice has 3 and 4 in queue even though she has acked 0 1 and the re-broadcast of 2. She must now de-queue any messages (in order) which continue the sequence after 2 until either the queue is empty, or the sequence is broken.
-
-### Problems
-* How do we deal with large amounts of spam filling the queues up? Dynamically allocate them or discard packets after a point?
-
-* This would ensure that each individual peer's broadcasts are processed in the correct order, but not the overall group's. Because of the fact that broadcast ID's are independent of the group, you may receive Alice's broadcast before Bob's even though Bob sent his first (which got dropped).
+[2] The array index for packets stored with add_to_ary() will be the message_id modulo the size of the buffer.
 
 # Idea 2
-**aln's very rough, but definitely much better than previous one :D**
+**aln's very rough, but definitely much inferior to previous one :D**
 
 Exchange information types in gc:
 
@@ -88,4 +80,3 @@ Anton starts to ping every peer in the chat. Meanwhile Marichka continues to pin
 **Custom Messaging.** It is mostly send certificate messages. E.g. Anton just joined the chat. He wants to distribute his invite cert (in case of strictly regulated chats), so everybody can start sending messages to him. He also send this to all peers. However, in this case I would rather do not care about delivering (or at least resend the message only once), cause peers will get Anton's cert by sync procedure anyway.
 
 We should not queue messages we get from peers in order to line up them properly. It should be done on the client level. However, queuing messages while sending (in order to resend messages with no ack) is ok.
-
