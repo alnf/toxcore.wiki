@@ -13,5 +13,5 @@
 * Any node who receives an _announce request_ will try to relay the request to any of its _n_ close DHT nodes whose IDs are closer to the **chatid** than itself. If a node has no close DHT nodes that are closer than itself, it becomes the bucket node.
 * Bucket nodes save Alice's **peerid** together with the **chatid** and ip address in the **announced_nodes** list
 * Bob wants to join a group chat with **chatid**. He sends a _get announced nodes request_ to _n_ of his close DHT nodes which are closest to **chatid**. In the request he s ?????????? [something went missing here]
-* Any node which receives a _get announced nodes request_ will first check if it holding the requested group's nodes. If not, it will relay the request to its _n_ close DHT nodes whose IDs are closer to the **chatid** than its own.
+* Any node which receives a _get announced nodes request_ will first check if it is holding the requested group's nodes. If not, it will relay the request to its _n_ close DHT nodes whose IDs are closer to the **chatid** than its own.
 * Nodes which have a match for Bob's request will respond to Bob with a _send announced nodes_ repsonse containing all of their matching **peerid**s of nodes that match Alice's **chatid**
