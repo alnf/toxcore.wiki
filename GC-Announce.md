@@ -14,4 +14,4 @@
 * Bucket nodes save Alice's **peerid** together with the **chatid** and ip address in the **announced_nodes** list
 * Bob wants to join a group chat with **chatid**. He sends a _get announced nodes request_ to _n_ of his close DHT nodes which are closest to **chatid**.
 * Any node which receives a _get announced nodes request_ will first check if it is holding the requested group's nodes. If not, it will relay the request to its _n_ close DHT nodes whose IDs are closer to the **chatid** than its own.
-* Nodes, which have a match for Bob's request, will respond to Bob with a _send announced nodes_ repsonse containing _n_ (**peerid**, ip) of nodes that are members of **chatid**
+* Nodes, which have a match for Bob's request, will respond to Bob with a _send announced nodes_ repsonse containing _n_ nodes (**peerid**, ip) that are members of **chatid**
