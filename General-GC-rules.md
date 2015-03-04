@@ -1,3 +1,9 @@
+### Glossary
+* chatid - chat identifier, which is used by peers to find the chat, currently it is in fact singature public key
+* peerid - peer identifier, used as a general term here, cause we store both peer's key pairs - signature and encription, in most cases encryption key is used, while sig key is needed with the certs
+
+### Rules
+
 1. Upon chat creation, the would-be founder generates a new permanent keypair, the public part of which is considered the **chatid**. However, the founder also generates his own keypair, which is neccessary if he wants to have a temporary **peerid** (in this case he signs his new invite cert each time he has a new peerid).
 2. Every new peer connecting to the group chat generates a new keypair (public part is considered *peerid*), which is unique to a given groupchat. The keypair could be either persistent or temporary, depending on the user preferences (security level) and chat type.
 3. Each keypair consists of ENCRYPTION_KEY + SIGNATURE_KEY, so it's longer than usual tox IDs. SIG_KEY is used for certificates (we're also considering signing each message for custom sync mechanism independent of transfer protocols, see sync doc).
