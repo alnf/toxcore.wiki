@@ -11,7 +11,7 @@ The chat rules should be stored in the **chat manifest** and distributed among e
 * isParoled: `[True, False]`. Requires a password to join.
 * maxPeers: `[integer]`. Sets a maximum peer count for the group.
 
-So, based on **chat manifest** it is easy to suggest following widespread chat types
+So, based on the **chat manifest**, it is easy to suggest following widespread chat types:
 
 **Total Anarchy Chat**
 
