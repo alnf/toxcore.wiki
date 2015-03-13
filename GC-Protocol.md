@@ -7,6 +7,7 @@
 **Group sub-packets**
 
 * GP_BROADCAST
+* GP_PEER_REQUEST
 * GP_INVITE_REQUEST
 * GP_INVITE_RESPONSE
 * GP_INVITE_RESPONSE_REJECT
@@ -64,6 +65,7 @@
 * EXT_SECRET_KEY (ENC_SECRET_KEY + SIG_SECRET_KEY)
 * EXT_PUBLIC_KEY (ENC_PUBLIC_KEY + SIG_PUBLIC_KEY)
 * SIGNATURE_SIZE crypto_sign_BYTES
+* CHAT_ID_SIZE   crypto_sign_PUBLICKEYBYTES
 
 ### Certificates
 
@@ -79,6 +81,21 @@ Certificate type + Target key + Source key + Time stamp + Source signature:
 * ROLE_CERT_SIGNED_SIZE (1 + EXT_PUBLIC_KEY + EXT_PUBLIC_KEY + TIME_STAMP + SIGNATURE_SIZE)
 
 ### Group packet protocols
+
+* **Peer Request**
+
+`
+Plaintext Header:
+[NET_PACKET_GC_MESSAGE (1 byte)]
+[hash_id (4 bytes)]
+[Sender EXT_PUB_KEY (64 bytes)]
+[Random nonce (24 bytes)]`
+
+`
+Encrypted with ENC_SECRET_KEY of sender and ENC_PUBLIC_KEY of receiver:  
+[GP_PEER_REQUEST (1 byte)]  
+[Message_id (8 bytes)]
+[Peer info (size of peer info)]`
 
 * **Invite request**
 
@@ -165,7 +182,7 @@ Encrypted with ENC_SECRET_KEY of sender and ENC_PUBLIC_KEY of receiver:
 [groupname_len (2 bytes)]
 [groupname (groupname_len bytes)]
 [num_peers (4 bytes)]
-[peerlist (GC_GroupPeer * num_peers bytes)]`
+[peer addresses (GC_PeerAddress * num_peers bytes)]`
 
 * **Friend invite** (incomplete)
 
@@ -216,7 +233,8 @@ Encrypted with ENC_SECRET_KEY of sender and ENC_PUBLIC_KEY of receiver:
 `
 [GP_NEW_PEER (1 byte)]
 [Message_id (8 bytes)]
-[Peer data (size of 1 packed peer)]`
+[Sender EXT_PUB_KEY (64 bytes)]
+[Peer data (size of peer info)]`
 
 * **General Broadcast**
 
@@ -259,7 +277,7 @@ Plaintext Header:
 `
 Encrypted with DHT ENC_SECRET_KEY of the sender and DHT ENC_PUBLIC_KEY of the receiver:
 [NET_PACKET_GCA_ANNOUNCE (1 byte)]
-[Chat ID EXT_PUBLIC_KEY (64 bytes)]
+[Chat_id (32 bytes)]
 [GC_Announce_Node of announcer (sizeof GC_Announce_Node bytes)]
 [Timestamp (4 bytes)]
 [Signature by SIG_SECRET_KEY of Announcer (64 bytes)]`
@@ -275,7 +293,7 @@ Plaintext Header:
 `
 Encrypted with DHT ENC_SECRET_KEY of the sender and DHT ENC_PUBLIC_KEY of the receiver: 
 [NET_PACKET_GCA_GET_NODES (1 byte)]
-[Chat_id (64 bytes)]
+[Chat_id (32 bytes)]
 [request_id (8 bytes)]
 [GC_Announce_Node of requester (sizeof GC_Announce_Node bytes)]
 [timestamp (8 bytes)]]
