@@ -1,4 +1,4 @@
-* [Testing New GC HOWTO](https://github.com/alnf/toxcore/wiki/GC-testing-howto)
+* [Testing New GC HOWTO](https://github.com/alnf/toxcore/wiki/GC-Testing-HOWTO)
 
 Documentation on new distributed tox group chats (GC).
 
