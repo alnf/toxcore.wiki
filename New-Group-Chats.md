@@ -1,3 +1,5 @@
+* [Testing New GC HOWTO](https://github.com/alnf/toxcore/wiki/GC-testing-howto)
+
 Documentation on new distributed tox group chats (GC).
 
 * [General GC rules](https://github.com/alnf/toxcore/wiki/General-GC-rules)
