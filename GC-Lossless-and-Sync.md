@@ -34,16 +34,16 @@ There are two types of group packets, lossy and lossless, which are treated diff
 ### Receiving
 When a peer receives a lossless packet, the packet is first unwrapped/decrypted, then a call to gcc_handle_recv_message() is made.[1] This function compares the message_id of the packet to the message_id that the peer expected according to its current sequence and decides how it should be handled:
 
-* If the packet's message_id is a lower value than the expected message_id, the packet is discarded as a duplicate and an ack is sent back to the sender containing the received packet's message_id and a null value in the expected_id field (this is necessary because acks are lossy and therefore our first ack may have been lost).
+* If the packet's message_id is a lower value than the expected message_id, the packet is discarded as a duplicate and an ack is sent back to the sender containing the received packet's message_id in the read_id field and a null value in the expected_id field (this is necessary because acks are lossy and therefore our first ack may have been lost).
 
-* If the message is a higher value than the expected message_id, this indicates that the peer has missed one or more packets from the sender. Therefore the function add_to_ary() will store the packet in the sender's inbound packet array (recv_ary).[2] An ack is then sent back to the sender containing the received packet's message_id and the message_id that we expected to get. The packet is not handled.
+* If the message is a higher value than the expected message_id, this indicates that the peer has missed one or more packets from the sender. Therefore the function add_to_ary() will store the packet in the sender's inbound packet array (recv_ary).[2] An ack is then sent back to the sender containing a null value in the read_id field and the message_id that we expected to get in the expected_id field. The packet is not handled.
 
-* If the message is in correct sequence, an ack is sent back to the sender containing the received packet's message_id and a null value in the expected_id field. The packet is then immediately handled, and a call to gcc_check_recv_ary() is made. This function checks the peer's recv_ary() and handles any previously stored packets that now follow the correct sequence.
+* If the message is in correct sequence, an ack is sent back to the sender containing the received packet's message_id in the read_id field and a null value in the expected_id field. The packet is then immediately handled, and a call to gcc_check_recv_ary() is made. This function checks the peer's recv_ary() and handles any previously stored packets that now follow the correct sequence.
 
 ### Sending/Re-sending
 When a peer sends a lossless packet with the send_lossless_group_packet() function the packet is first wrapped/encrypted, then a call to gcc_add_send_ary() is made. This function stores the encrypted packet with the add_to_ary() function in the specified peer's outbound packet array (send_ary).[2] The packet is then sent to the recipient.
 
-When a peer receives a message ack, the packet with the ack's message_id is removed from send_ary. If the ack contains a non-null value in the expected_id field, the peer will attempt to re-send the packet with the expected_id.
+When a peer receives a message ack, if the read_id field is non-null, the packet with the message_id equal to read_id is removed from send_ary. If the ack contains a non-null value in the expected_id field, the peer will attempt to re-send the packet with the expected_id. If the read_id field and the expected_id field are both null or non-null the ack is discarded and no action is taken.
 
 In addition, the function gcc_resend_packets() is called many times per second from the do_gc loop. This function attempts to resend packets in the send_ary in intervals of powers of 2. For example, it will attempt to resend a packet after 1 second, 2, 4, 8, 16, 32 etc. until either the packet receives an ack, or the peer times out.
 
