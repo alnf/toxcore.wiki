@@ -17,11 +17,12 @@
 2. (Optional) Make sure you are in the correct branch: `git checkout origin/new_groupchats -b new_groupchats`;
 3. Build the source: 
 ```
-    make USER_CFLAGS="-I/usr/local/include" \ 
+    make PREFIX="/usr/local" \
+        USER_CFLAGS="-I/usr/local/include" \ 
         USER_LDFLAGS="-L/usr/local/lib -Wl,-rpath=/usr/local/lib" \
         PKG_CONFIG_PATH="/usr/local/lib/pkgconfig"
 ```
-4. Install toxic: `make install` or `sudo make install`;
+4. Install toxic: `make install PREFIX="/usr/local"` or `sudo make install PREFIX="/usr/local"`;
 
 ### Joining the test groupchat
 1. Run toxic client with new profile: `/usr/local/bin/toxic -f new_profile_name`
