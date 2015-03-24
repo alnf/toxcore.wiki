@@ -15,7 +15,12 @@
 ### Building toxic
 1. Get the custom toxic at: https://github.com/JFreegman/toxic/tree/new_groupchats;
 2. (Optional) Make sure you are in the correct branch: `git checkout origin/new_groupchats -b new_groupchats`;
-3. Build the source: `make USER_CFLAGS="-I/usr/local/include" USER_LDFLAGS="-L/usr/local/lib -rpath=/usr/local/lib" PKG_CONFIG_PATH="/usr/local/lib/pkgconfig"`;
+3. Build the source: 
+```
+    make USER_CFLAGS="-I/usr/local/include" \ 
+        USER_LDFLAGS="-L/usr/local/lib -Wl,-rpath=/usr/local/lib" \
+        PKG_CONFIG_PATH="/usr/local/lib/pkgconfig"
+```
 4. Install toxic: `make install` or `sudo make install`;
 
 ### Joining the test groupchat
