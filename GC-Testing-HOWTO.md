@@ -9,7 +9,7 @@
 1. Grab the custom version at: https://github.com/JFreegman/toxcore/tree/new_groupchats;
 2. (Optional) Make sure you are in the correct branch: `git checkout origin/new_groupchats -b new_groupchats`;
 3. Generate configuration script: `autoreconf -i`;
-4. Configure with custom destination directory: `./configure --prefix=/usr/lib`;
+4. Configure with custom destination directory: `./configure --prefix=/usr/local`;
 5. Build and install: `make && make install` or `make && sudo make install`;
 
 ### Building toxic
