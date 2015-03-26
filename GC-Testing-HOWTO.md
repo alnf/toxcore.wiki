@@ -36,4 +36,4 @@ export TOX_DIR="/usr/local"
 3. Use command to join the chat: `/join chat_id`
 
 ## The lazy way
-Alternatively you may install https://jenkins.libtoxcore.so/job/toxic_linux_beta/, but it is updated less frequently, be aware
+Alternatively you may install the binary version of toxic-beta https://jenkins.libtoxcore.so/job/toxic_linux_beta/
