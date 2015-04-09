@@ -22,10 +22,7 @@ export TOX_DIR="/usr/local"
 3. Build the source: 
 
     ```
-    make PREFIX="$TOX_DIR" \
-        USER_CFLAGS="-I$TOX_DIR/include" \ 
-        USER_LDFLAGS="-L$TOX_DIR/lib -Wl,-rpath=$TOX_DIR/lib" \ 
-        PKG_CONFIG_PATH="$TOX_DIR/lib/pkgconfig"
+make PREFIX="$TOX_DIR" USER_CFLAGS="-I$TOX_DIR/include" USER_LDFLAGS="-L$TOX_DIR/lib -Wl,-rpath=$TOX_DIR/lib" PKG_CONFIG_PATH="$TOX_DIR/lib/pkgconfig"
     ```
 
 4. Install toxic: `make install PREFIX="$TOX_DIR"` or `sudo make install PREFIX="$TOX_DIR"`;
