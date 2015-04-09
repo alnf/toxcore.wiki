@@ -24,7 +24,7 @@ export TOX_DIR="/usr/local"
     ```
     make PREFIX="$TOX_DIR" \
         USER_CFLAGS="-I$TOX_DIR/include" \ 
-        USER_LDFLAGS="-L$TOX_DIR/lib -Wl,-rpath=$TOX_DIR/lib" \
+        USER_LDFLAGS="-L$TOX_DIR/lib -Wl,-rpath=$TOX_DIR/lib" \ 
         PKG_CONFIG_PATH="$TOX_DIR/lib/pkgconfig"
     ```
 
