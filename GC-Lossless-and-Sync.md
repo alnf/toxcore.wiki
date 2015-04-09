@@ -51,3 +51,9 @@ In addition, the function gcc_resend_packets() is called many times per second f
 [1] An exception is made for "handshake" packets that you receive from new peers.
 
 [2] The array index for packets stored with add_to_ary() will be the message_id modulo the size of the buffer.
+
+## Peer syncing
+
+Peers send their peer count along with their ping packets. If a peer receives a ping that has a peer count greater than their own peer count, this indicates that they may be missing one or more peers from their peer list. In this case they will initiate a sync request with the respective peer. A timer will count down before sending the sync request due to the possibility of false positives.
+
+A peer will only respond to the sync request if the requester's peer count is less than their own. This along with the send timer should ensure that any unnecessary or incorrect requests are ignored.
