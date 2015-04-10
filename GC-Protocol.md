@@ -160,7 +160,7 @@ Encrypted with ENC_SECRET_KEY of the sender and ENC_PUBLIC_KEY of the receiver:
 [GP_SYNC_REQUEST (1 byte)]
 [Message_id (8 bytes)]
 [Sender EXT_PUBLIC_KEY (64 bytes)]
-[last_synced_time (8 bytes)]`
+[peercount (4 bytes)]`
 
 * **Sync response**
 
@@ -176,7 +176,6 @@ Encrypted with ENC_SECRET_KEY of sender and ENC_PUBLIC_KEY of receiver:
 [GP_SYNC_RESPONSE (1 byte)]
 [Message_id (8 bytes)]
 [Sender EXT_PUB_KEY (64 bytes)]
-[last_synced_time (8 bytes)]
 [topic_len (2 bytes)]
 [topic (topic_len bytes)]
 [groupname_len (2 bytes)]
@@ -220,7 +219,8 @@ Encrypted with ENC_SECRET_KEY of sender and ENC_PUBLIC_KEY of receiver:
 Encrypted with ENC_SECRET_KEY of sender and ENC_PUBLIC_KEY of receiver:
 [GP_PING (1 byte)]
 [Message_id (8 bytes)]
-[Sender EXT_PUB_KEY (64 bytes)]`
+[Sender EXT_PUB_KEY (64 bytes)]
+[peercount (4 bytes)]`
 
 * **New Peer**
 
