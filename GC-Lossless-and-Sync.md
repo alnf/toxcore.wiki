@@ -60,4 +60,4 @@ A peer will only respond to the sync request if the requester's peer count is le
 
 ### Group splitting
 
-When a peer joins the group via announcements they will match their freshly synced peer list to their announced nodes. If a node is not in their peer list this indicates that there may have been a group split. Therefore the peer will attempt to connect to that node, and if successful, the two groups will become merged via the peer sync mechanism.
+When a peer joins the group via announcements they will match their freshly synced peer list to their announced nodes. If a node is not in their peer list this indicates that there may have been a group split. Therefore the peer will attempt to connect to that node, and if successful, the groups will become merged via the peer sync mechanism.
