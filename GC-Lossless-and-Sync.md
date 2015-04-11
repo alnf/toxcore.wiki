@@ -57,3 +57,7 @@ In addition, the function gcc_resend_packets() is called many times per second f
 Peers send their peer count along with their ping packets. If a peer receives a ping that has a peer count greater than their own peer count, this indicates that they may be missing one or more peers from their peer list. In this case they will initiate a sync request with the respective peer. A timer will count down before sending the sync request due to the possibility of false positives.
 
 A peer will only respond to the sync request if the requester's peer count is less than their own. This along with the send timer should ensure that any unnecessary or incorrect requests are ignored.
+
+### Group splitting
+
+When a peer joins the group via announcements they will match their freshly synced peer list to their announced nodes. If a node is not in their peer list this indicates that there may have been a group split. Therefore the peer will attempt to connect to that node, and if successful, the two groups will become merged via the peer sync mechanism.
