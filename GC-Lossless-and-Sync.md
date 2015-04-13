@@ -58,6 +58,10 @@ Peers send their peer count along with their ping packets. If a peer receives a 
 
 A peer will only respond to the sync request if the requester's peer count is less than their own. This along with the send timer should ensure that any unnecessary or incorrect requests are ignored.
 
-### Group splitting
+## Group splitting
 
-When a peer joins the group via announcements they will match their freshly synced peer list to their announced nodes. If a node is not in their peer list this indicates that there may have been a group split. Therefore the peer will attempt to connect to that node, and if successful, the groups will become merged via the peer sync mechanism.
+In order to prevent entirely separate subgroups with the same chat ID from being created, be it due to network issues or a malicious MITM attempt, it's necessary for groups to periodically search the DHT for announced nodes that match the group's chat ID but are not present in the group. In case an unknown node is found, an attempt will be made to connect with it. If successful, the peer sync mechanism will merge the subgroups shortly. 
+
+Since we don't want to spam the DHT with redundant requests, it's necessary for peers to take turns doing the search. Peers decide independently if it's their turn to search. Each peer has the same base timer T, and Every interval of T they will do a search with a probability P which is inversely proportionate to the number of peers N. For example, if N=1 then P=1.0. If N=4 then P=0.25. If N=100 then P=0.01 and so on. This guarantees that a given group will do 1 search per T interval on average regardless of its size, and it also ensures that the fullest possible spectrum of the network is searched.
+
+In addition, peers who join a group via the DHT will attempt to connect to any nodes that are not in their freshly synced peer list.
