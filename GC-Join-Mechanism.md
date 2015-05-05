@@ -1,9 +1,10 @@
-## Use-cases
-###Joining a groupchat:
-* Alice sends Bob an invite request (she knows Bob directly or gets Bob's info from the announcing mechanism)
-* Bob replies with an invite response
+###Joining a groupchat with friend invite:
+* Alice and Bob are tox friends. 
+* Bob sends Alice an invite to the particular chat (PACKET_ID_INVITE_GROUPCHAT, GP_FRIEND_INVITE).
+* Alice accepts invite and sends handshake/invite request (GH_REQUEST, HS_INVITE_REQUEST, GP_INVITE_REQUEST).
+* Bob sends handshake/invite response (GP_INVITE_RESPONSE)
 * Alice sends Bob a get peer list request
-* Bob replies with a peer list (id + ip)
+* Bob replies with send_gc_invite_respons peer list (id + ip)
 * Alice joins group and broadcasts herself to the rest of the group (GP_NEW_PEER)
 * Chat members get Alice's message, check her certificate and add her as a new peer
 * Alice sends sync 
