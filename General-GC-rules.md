@@ -1,11 +1,11 @@
 ### Glossary
-* **key pair** - denotes public and secret keys, however we always create two key pairs for authentication encryption and public key singature (encryption key is converted from signature key), so the usage of term is broad
-* **chatid** - chat identifier, which is used by peers to find the chat, currently it is in fact singature public key (why signature? cause we can convert it into encryption key, but not vice versa)
-* **peerid** - peer identifier, used as a general term here (as a contrast to chatid), cause we store both peer's key pairs - signature and encription, in most cases enc key is used, while sig key is needed with the certificates only (however, one may refer to signature key as a main key)
+* **key pair** - denotes public and secret keys. There are always two key pairs, one for authentication encryption (enc key) and one for public key signature (sig key) (encryption key is converted from signature key, but not vice versa)
+* **chatid** - chat identifier, which is used by peers to find the chat, which is in fact sig public key
+* **peerid** - peer identifier, used as a general term here as a contrast to chatid, in most cases enc key is used as peerid, while sig key is needed with the certificates only
 
 ### Rules
 
-1. Upon chat creation, the would-be founder generates a new permanent keypair, the public part of which is considered the **chatid**. However, the founder also generates his own keypair, which is neccessary if he wants to have a temporary **peerid** (in this case he signs his new invite cert with **chatid** each time he has a new **peerid**).
+1. Upon chat creation, the would-be founder generates a new permanent keypair, the public part of which is considered the **chatid**. However, the founder also generates his own keypair, which is accessory if he wants to have a temporary **peerid** (in this case he signs his new invite cert with **chatid** each time he has a new **peerid**).
 2. Every new peer connecting to the group chat generates a new keypair (public part is considered *peerid*), which is unique to a given groupchat. The keypair could be either persistent or temporary, depending on the user preferences (security level etc) and chat type.
 3. There are two possible ways how to join the chat: get a direct invite from your friend (whose **clientid** you know) and find online chat members via the announcing mechanism.
 4. Announcing. The group chat members which go online store (chatid, peerid, ip) into the DHT (namely, in nodes closest to **chatid**). Every user who wants to join the chat searches nodes closest to **chatid** in order to get online members. After that user initiates invite request. Important security note: with current implementation it is possible to match **peerid** with **dhtid** (considering it poses some threat, cause dhtid is temporary anyway), but if and only if the DHT node, which receives info about announcing chat peer (chatid, peerid, ip) has peer's dhtid in close DHT list and deliberately searching it by ip. However, there is a fix to it (might be implemented later). 
