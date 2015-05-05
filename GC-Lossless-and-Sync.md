@@ -3,7 +3,8 @@
 ### Exchange information types in GC:
 
 *  **Messages**. `GP_BROADCAST -> [GM_STATUS, GM_CHANGE_NICK, GM_CHANGE_TOPIC, GM_PLAIN_MESSAGE, GM_ACTION_MESSAGE, GM_PRVT_MESSAGE, GM_PEER_EXIT]`. Includes different kinds of plain messages: text, topic change, nick change etc. Lossless: obtaining missing messages due to packet loss is a must.
-* **Certificates**. `GP_BROADCAST -> [GM_OP_CERTIFICATE]`. Types: ban, op/unop, silence. Lossless: certs must be distributed among everybody. 
+* **Certificates**. `GP_BROADCAST -> [GM_OP_CERTIFICATE]`. Types: ban, op/unop, silence. Lossless: certs must be distributed among everybody.
+* **Peer list sync**. `GP_SYNC_REQUEST, GP_SYNC_RESPONSE`. Includes chat peer list (ids + ips). Lossless.
 * **New members**. `GP_PEER_INFO_REQUEST, GP_PEER_INFO_RESONSE`. Lossless: but we must prevent spamming with new members packets.
 * **A/V**. Lossy by nature.
 * **Pings**. `GP_PING`. Used to determine peers time out. Contains peer count. Lossy.
@@ -11,11 +12,9 @@
 
 ### General description
 
-Anton wants to join the chat. He has two different ways: announcing or direct invite from the friend (esp important for closed chats). Basically, he needs a person, who will introduce him into the chat.
+Anton wants to join the chat. He has two different ways: announcing or direct invite from the friend (esp important for private chats). Basically, he needs a person, who will introduce him into the chat.
 
-Marichka is an introducer. She is the first one who gives Anton all info she knows about the chat: peers list with all the certificates, ip addresses and so on. She then adds Anton to her peer list and changes her sync time to T. Anton sync time is also T now.
-
-Anton sends `GP_NEW_PEER` packet to all the chat peer in order to announce himself. Anton starts to ping every peer in the chat. Meanwhile Marichka continues to ping as usual.
+Marichka is an introducer. She is the first one who gives Anton the peer list info, which contains peers ids and ips. After receiving the peer list
 
 **Pings.** Peers receive pings from Marichka and Anton, where sync time T is bigger than theirs, so they update Marichka and Anton sync time.
 
