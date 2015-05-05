@@ -14,7 +14,7 @@
 
 Anton wants to join the chat. He has two different ways: announcing or direct invite from the friend (esp important for private chats). Basically, he needs a person, who will introduce him into the chat.
 
-Marichka is an introducer. She is the first one who gives Anton the peer list info, which contains peers ids and ips. After receiving the peer list
+Marichka is an introducer. She is the first one who gives Anton the peer list info, which contains peers ids and ips. After receiving the peer list Anton exchanges information with each peer directly, 
 
 **Pings.** Peers receive pings from Marichka and Anton, where sync time T is bigger than theirs, so they update Marichka and Anton sync time.
 
