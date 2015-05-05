@@ -2,10 +2,11 @@
 ###Joining a groupchat:
 * Alice sends Bob an invite request (she knows Bob directly or gets Bob's info from the announcing mechanism)
 * Bob replies with an invite response
-* Alice sends Bob a sync request
-* Bob replies with a sync response
-* Alice joins group and broadcasts herself to the rest of the group (GM_NEW_PEER)
+* Alice sends Bob a get peer list request
+* Bob replies with a peer list (id + ip)
+* Alice joins group and broadcasts herself to the rest of the group (GP_NEW_PEER)
 * Chat members get Alice's message, check her certificate and add her as a new peer
+* Alice sends sync 
 
 ###Announcing and finding group chat online members:
 * Alice is a member of a group chat with **chatid**
