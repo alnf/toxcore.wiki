@@ -2,12 +2,11 @@
 * Alice and Bob are tox friends. 
 * Bob sends Alice an invite to the particular chat (PACKET_ID_INVITE_GROUPCHAT, GP_FRIEND_INVITE).
 * Alice accepts invite and sends handshake/invite request (GH_REQUEST, HS_INVITE_REQUEST, GP_INVITE_REQUEST).
-* Bob sends handshake/invite response (GP_INVITE_RESPONSE)
-* Alice sends Bob a get peer list request
-* Bob replies with send_gc_invite_respons peer list (id + ip)
-* Alice joins group and broadcasts herself to the rest of the group (GP_NEW_PEER)
+* Bob sends handshake/invite response (GH_RESPONSE, GP_INVITE_RESPONSE)
+* Alice sends Bob sync request (GP_SYNC_REQUEST)
+* Bob replies with the list of peers ids and ips (GP_SYNC_RESPONSE)
+* Alice joins group and exchanges the information with every peer in the obtained list (GP_PEER_INFO_REQUEST, GP_PEER_INFO_RESPONSE)
 * Chat members get Alice's message, check her certificate and add her as a new peer
-* Alice sends sync 
 
 ###Announcing and finding group chat online members:
 * Alice is a member of a group chat with **chatid**
