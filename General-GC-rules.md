@@ -1,7 +1,7 @@
 ### Glossary
 * **key pair** - denotes public and secret keys, however we always create two key pairs for authentication encryption and public key singature (encryption key is converted from signature key), so the usage of term is broad
-* **chatid** - chat identifier, which is used by peers to find the chat, currently it is in fact singature public key
-* **peerid** - peer identifier, used as a general term here (as a contrast to chatid), cause we store both peer's key pairs - signature and encription, in most cases encryption key is used, while sig key is needed with the certs only, however, one may refer to signature key as a main key
+* **chatid** - chat identifier, which is used by peers to find the chat, currently it is in fact singature public key (why signature? cause we can convert it into encryption key, but not vice versa)
+* **peerid** - peer identifier, used as a general term here (as a contrast to chatid), cause we store both peer's key pairs - signature and encription, in most cases enc key is used, while sig key is needed with the certificates only (however, one may refer to signature key as a main key)
 
 ### Rules
 
