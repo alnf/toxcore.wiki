@@ -1,6 +1,6 @@
 ### Glossary
-* **key pair** - Denotes public and secret keys. There are always two key pairs, one for authentication encryption (enc key) and one for public key signature (sig key).
-* **chatid** - Chat identifier, which is used by peers to find the chat via DHT lookups. The chat ID is equal to the group's public sig key, which the enc key is derived from.
+* **key pair** - denotes public and secret keys. There are always two key pairs, one for authentication encryption (enc key) and one for public key signature (sig key).
+* **chatid** - chat identifier, which is used by peers to find the chat via DHT lookups. The chat ID is equal to the group's public sig key, which the enc key is derived from.
 * **peerid** - peer identifier, used as a general term here as a contrast to chatid. The peer ID is the equal to a peer's public enc key.
 
 ### Rules
