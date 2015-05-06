@@ -2,25 +2,24 @@
 
 ### Exchange information types in GC:
 
-*  **Messages**. `GP_BROADCAST -> [GM_STATUS, GM_CHANGE_NICK, GM_CHANGE_TOPIC, GM_PLAIN_MESSAGE, GM_ACTION_MESSAGE, GM_PRVT_MESSAGE, GM_PEER_EXIT]`. Includes different kinds of plain messages: text, topic change, nick change etc. Lossless: obtaining missing messages due to packet loss is a must.
+*  **Messages**. `GROUP_BROADCAST_TYPE -> [GM_STATUS, GM_CHANGE_NICK, GM_CHANGE_TOPIC, GM_PLAIN_MESSAGE, GM_ACTION_MESSAGE, GM_PRVT_MESSAGE, GM_PEER_EXIT]`. Includes different kinds of plain messages: text, topic change, nick change etc. Lossless.
 * **Certificates**. `GP_BROADCAST -> [GM_OP_CERTIFICATE]`. Types: ban, op/unop, silence. Lossless: certs must be distributed among everybody.
-* **Peer list sync**. `GP_SYNC_REQUEST, GP_SYNC_RESPONSE`. Includes chat peer list (ids + ips). Lossless.
-* **New members**. `GP_PEER_INFO_REQUEST, GP_PEER_INFO_RESONSE`. Lossless: but we must prevent spamming with new members packets.
+* **Peer info**. `GP_PEER_INFO_REQUEST, GP_PEER_INFO_RESONSE`. Lossless and rate limited.
 * **A/V**. Lossy by nature.
 * **Pings**. `GP_PING`. Used to determine peers time out. Contains peer count. Lossy.
-* **Sync**. `GP_SYNC_REQUEST, GP_SYNC_RESPONSE`. Get peer list info (ids + ips). Lossless.
+* **Sync**. `GP_SYNC_REQUEST, GP_SYNC_RESPONSE`. Get group info and peer list info (ids + ips). Lossless.
 
 ### General description
 
-Anton wants to join the chat. He has two different ways: announcing or direct invite from the friend (esp important for private chats). Basically, he needs a person, who will introduce him into the chat.
+Anton wants to join the chat. He has two different ways: DHT lookup (public groups only) or a direct invite from a friend (required for private chats). Basically, he needs a person, who will introduce him into the chat.
 
-Marichka is an introducer. She is the first one who gives Anton the peer list info, which contains peers ids and ips. After receiving the peer list Anton exchanges information with each peer directly, 
+Marichka is an introducer. She is the first one who gives Anton the peer list info, which contains peers ids and ips. After receiving the peer list Anton initiates the handshake protocol with each peer and exchanges peer information.
 
-**Pings.** Peers receive pings from Marichka and Anton, where sync time T is bigger than theirs, so they update Marichka and Anton sync time.
+**Pings.** Along with keeping a peer's connection alive, ping packets contain a peer's confirmed peer count, which ensures that everyone's peer list is in sync.
 
-**Sync procedure.** Every 10 minutes (or more) each peer choose 2 random peers with sync time > his own sync time and send sync request. He then updates his own information about the chat if founds anything new (new peers, certs). Apart from that there is sync message procedure, where you ask particular peer to send his N last messages, however, such sync is on demand procedure.
+**Sync procedure.** TODO
 
-**Messaging.** Anton sends message by sending packets to all the peers (each packet has its own message id). He waits for ack and resend message if there is no ack. If still no ack from some peers - those peers should be marked as offline (we don't have to wait for ping). At the same time, if peers receive ping from Anton, where Anton's last message ID is bigger than peers' one, they initiate sync message procedure, i.e. ask Anton to send N last messages. Also if peers recevice out of order message they request for missing message.
+**Messaging.** Anton sends message by sending packets to all the peers (each packet has its own message id). He waits for an ack and resend the message after waiting an interval. If no ack is received after a certain time period the peer will be marked as offline (we don't have to wait for ping). At the same time, if peers receive ping from Anton, where Anton's last message ID is bigger than peers' one, they initiate sync message procedure, i.e. ask Anton to send N last messages. Additionally, if peers receive out of order messages they request the missing messages.
 
 **Certificates.** E.g. Anton just joined the chat. He wants to distribute his invite cert (in case of strictly regulated chats), so everybody can start sending messages to him. He also send this to all peers using lossless.
 
