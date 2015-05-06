@@ -5,7 +5,7 @@
 
 ### Rules
 
-1. Upon chat creation, the would-be founder generates a new permanent keypair, the public part of which is considered the **chatid**. The founder also generates his own keypair, which is accessory if he wants to have a temporary **peerid** (in this case he signs his new invite cert with **chatid** each time he has a new **peerid**).
+1. Upon chat creation, the would-be founder generates a new permanent keypair, the public part of which is considered the **chatid**. 
 2. Every new peer connecting to the group chat generates a new permanent encryption and signature keypair, which are unique to a given groupchat and persistent between client restarts.
 3. There are two possible ways to join the chat: get a direct invite from your Tox friend, or find online chat members via the announcing mechanism (public groups only).
 4. Announcing. The group chat members which go online store (chatid, peerid, ip) in the DHT (namely, in nodes closest to **chatid**). Users who wants to join the chat search for nodes closest to the **chatid** in order to find online members of the respective group and initiate an invite request.
