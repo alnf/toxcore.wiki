@@ -15,8 +15,6 @@
 8. When a moderator bans a user he sends a **negative certificate** to all chat members requesting them to delete the peer from their peer list and add their IP address along with the certificate to a ban list.
 9. It is the duty of the chat members to hold and distribute certificates, so that they can be used in case the actual person in question (issuer) is absent.
 10. To trim the certificate chain, users request for certs replacement whenever user with shorter certificates chain is online to sign new invite cert. The root signature for all certificates should be that of the group founder.
-11. A peer cannot use the nick of another peer present in the group.
+11. A peer cannot use the nick of another peer present in the group. A peer with the duplicate nick cannot join the group until he changes the nick.
 12. When a user comes online, he gets a peer list (enc key and ip) from his inviter and initiates the handshake protocol with all the peers in the list.
 13. Every peer sends all broadcast messages directly to their peers (no relaying using close peers etc).
-14. For group chat **A/V**:
- - (c) irungentoo idea. A peer in the group chat is sending A/V data to 4 peers. Those 4 peers start reporting 25% packet loss. This means that the sending peer should drop one of the peers and send to 3 instead. On the other end, if there's a peer sending A/V data to 2 peers and they both report 2% packet loss, that means he can try sending to 3 peers. Your packets will have some kind of number on them. That's how you calculate how much is geting lost. If only one peer reports packet loss, it means it's that peer which is the problem, so it should be dropped, if the packet loss is way too high.
