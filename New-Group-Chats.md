@@ -7,3 +7,4 @@ Documentation on new distributed tox group chats (GC).
 * [Join mechanism](https://github.com/alnf/toxcore/wiki/GC-Join-Mechanism)
 * [Custom lossless and sync](https://github.com/alnf/toxcore/wiki/GC-Lossless-and-Sync)
 * [Protocol description](https://github.com/alnf/toxcore/wiki/GC-Protocol)
+* [Some ideas] (https://github.com/alnf/toxcore/wiki/GC-Ideas) 
