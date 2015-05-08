@@ -25,9 +25,7 @@ Marichka is an introducer. She is the first one who gives Anton the peer list in
 
 ## Simple lossless UDP (no congestion control)
 
-All group packets contain a message_id (64-bit unsigned int) in byte positions 1-8 of the encrypted portion of the packet, which is added in the wrap_group_packet() function. Message_id's are unique between peer connections, meaning peer1 & peer2 will have a separate sequence than peer1 & peer3. The ID starts at 1 and increments with each new message. 
-
-There are two types of group packets, lossy and lossless, which are treated differently in the group packet handler. The lossless packet types are: `GP_BROADCAST, GP_SYNC_RESPONSE, GP_SYNC_REQUEST, GP_NEW_PEER, GP_INVITE_RESPONSE.`
+All lossless group packets contain a message_id (64-bit unsigned int) in byte positions 1-8 of the encrypted portion of the packet, which is added in the wrap_group_packet() function. Message_id's are unique between peer connections, meaning peer1 & peer2 will have a separate sequence than peer1 & peer3. The ID starts at 1 and increments with each new message. 
 
 ### Receiving
 When a peer receives a lossless packet, the packet is first unwrapped/decrypted, then a call to gcc_handle_recv_message() is made.[1] This function compares the message_id of the packet to the message_id that the peer expected according to its current sequence and decides how it should be handled:
@@ -52,9 +50,11 @@ In addition, the function gcc_resend_packets() is called many times per second f
 
 ## Peer syncing
 
-Peers send their peer count along with their ping packets. If a peer receives a ping that has a peer count greater than their own peer count, this indicates that they may be missing one or more peers from their peer list. In this case they will initiate a sync request with the respective peer. A timer will count down before sending the sync request due to the possibility of false positives.
+Peers send their peer count along with their ping packets. If a peer receives a ping that has a peer count[1] greater than their own peer count, this indicates that they may be missing one or more peers from their peer list. In this case they will initiate a sync request with the respective peer. A timer will count down before sending the sync request due to the possibility of false positives.
 
 A peer will only respond to the sync request if the requester's peer count is less than their own. This along with the send timer should ensure that any unnecessary or incorrect requests are ignored.
+
+[1] We use a "real" pear count, which is the number of confirmed peers in the peerlist (that is, peers who you have successfully handshaked and exchanged peer info with).
 
 ## Group splitting
 
