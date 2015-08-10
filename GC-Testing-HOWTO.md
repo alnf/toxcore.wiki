@@ -31,6 +31,3 @@ make PREFIX="$TOX_DIR" USER_CFLAGS="-I$TOX_DIR/include" USER_LDFLAGS="-L$TOX_DIR
 1. Run toxic client with new profile: `$TOX_DIR/toxic -f new_profile_name`
 2. Ask for chat ID in #tox-groupchats freenode channel (type ^groupchat)
 3. Use command to join the chat: `/join chat_id`
-
-## The lazy way
-Alternatively you may install the binary version of toxic-beta https://jenkins.libtoxcore.so/job/toxic_linux_beta/
